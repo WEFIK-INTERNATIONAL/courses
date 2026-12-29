@@ -1,0 +1,65 @@
+{
+  "id": "5.2",
+  "title": "Your first 20 seconds",
+  "module": "The call",
+  "description": "How to open a call so a busy business owner gives you one more minute: who you are, why you are calling, and how long it will take.",
+  "voices": {
+    "narrator": { "name": "Nora", "voiceId": "gCBaZXJaxc0tCLNPwIUQ", "model": "eleven_multilingual_v2" },
+    "caller": { "name": "Nora", "voiceId": "gCBaZXJaxc0tCLNPwIUQ", "model": "eleven_multilingual_v2" },
+    "owner": { "name": "Rahul", "voiceId": "ztqec8EkKigDU4ai0DaX", "model": "eleven_multilingual_v2" }
+  },
+  "scenes": [
+    { "id": "hook", "lead": 2.0, "tail": 0.6, "lines": [
+      { "id": "n1", "speaker": "narrator", "text": "The phone is ringing. In a few seconds, a busy shop owner will pick up. What you say next decides whether they listen, or hang up." }
+    ] },
+    { "id": "intro", "lead": 3.0, "tail": 0, "lines": [] },
+    { "id": "idea", "lead": 0.5, "tail": 0.8, "lines": [
+      { "id": "n2", "speaker": "narrator", "text": "Welcome to this lesson: your first twenty seconds.", "pause": 0.6 },
+      { "id": "n3", "speaker": "narrator", "text": "When someone picks up an unknown number, they have three questions in mind. Who is this? Why are you calling me? And how long will it take?", "pause": 0.6 },
+      { "id": "n4", "speaker": "narrator", "text": "Your opening has one job. Answer those three questions, quickly and politely. You are not selling yet. You are only earning the next minute." }
+    ] },
+    { "id": "wrong", "lead": 0.6, "tail": 1.0, "lines": [
+      { "id": "n5", "speaker": "narrator", "text": "First, listen to a call that goes wrong.", "pause": 1.8 },
+      { "id": "b1", "speaker": "owner", "text": "Hello?", "pause": 0.3 },
+      { "id": "c1", "speaker": "caller", "text": "Hello sir, good morning sir, how are you sir? I am calling from WEFIK, we are a leading company for websites, apps, branding, digital marketing, SEO", "pause": 0.1 },
+      { "id": "b2", "speaker": "owner", "text": "I'm busy. Not interested.", "pause": 2.2 },
+      { "id": "n6", "speaker": "narrator", "text": "What went wrong? The caller never said their own name. They listed every service. And they never asked if it was a good time." }
+    ] },
+    { "id": "right", "lead": 0.6, "tail": 1.0, "lines": [
+      { "id": "n7", "speaker": "narrator", "text": "Now the same shop, with a better opening.", "pause": 1.8 },
+      { "id": "b3", "speaker": "owner", "text": "Hello?", "pause": 0.3 },
+      { "id": "c2", "speaker": "caller", "text": "Good morning. This is Riya from WEFIK, a web design company in Kolkata. Am I speaking with the owner of Sharma Sweets?", "pause": 0.3 },
+      { "id": "b4", "speaker": "owner", "text": "Yes, speaking.", "pause": 0.3 },
+      { "id": "c3", "speaker": "caller", "text": "I looked for your shop online and could not find a website. May I take one minute to tell you why I called?", "pause": 0.5 },
+      { "id": "b5", "speaker": "owner", "text": "One minute? Okay, tell me.", "pause": 0.9 },
+      { "id": "n8", "speaker": "narrator", "text": "Did you notice? The owner said yes to one minute. That is all you need." }
+    ] },
+    { "id": "steps", "lead": 0.6, "tail": 1.2, "lines": [
+      { "id": "n9", "speaker": "narrator", "text": "Here is that opening, in four steps.", "pause": 0.5 },
+      { "id": "n10", "speaker": "narrator", "text": "One. Greet them, and say your name and WEFIK.", "pause": 0.9 },
+      { "id": "n11", "speaker": "narrator", "text": "Two. Check that you are speaking to the right person.", "pause": 0.9 },
+      { "id": "n12", "speaker": "narrator", "text": "Three. Give one true reason, about their business. Say only what you have checked yourself.", "pause": 0.9 },
+      { "id": "n13", "speaker": "narrator", "text": "Four. Ask for one minute. Then stop talking, and let them answer." }
+    ] },
+    { "id": "busy", "lead": 0.6, "tail": 1.0, "lines": [
+      { "id": "n14", "speaker": "narrator", "text": "What if they say, I'm busy? Do not push. Say: no problem, when is a good time to call back, today or tomorrow?", "pause": 0.4 },
+      { "id": "n15", "speaker": "narrator", "text": "Then log it as Busy, call back, and keep your promise.", "pause": 0.9 },
+      { "id": "n16", "speaker": "narrator", "text": "And if they ask you not to call again, say sorry, and log it as Asked not to contact. Never call them again." }
+    ] },
+    { "id": "recap", "lead": 0.6, "tail": 3.0, "lines": [
+      { "id": "n17", "speaker": "narrator", "text": "So remember. Who you are. Why you are calling. And one minute.", "pause": 0.9 },
+      { "id": "n18", "speaker": "narrator", "text": "Now it is your turn. Write your own opening, and read it aloud with a timer. If it takes more than twenty seconds, make it shorter. Then take the quiz. See you in the next lesson." }
+    ] }
+  ],
+  "quiz": {
+    "passPercent": 80,
+    "questions": [
+      { "q": "What is the one job of your opening?", "options": ["To explain every service", "To earn the next minute", "To agree a price", "To close the sale"], "answer": 1, "why": "You are not selling yet. You only want permission to continue." },
+      { "q": "Which three things does the person want to know first?", "options": ["Price, offer and discount", "Who you are, why you are calling and how long it takes", "Your company's history, team and awards", "Your number, email and address"], "answer": 1, "why": "Answer these three quickly and politely." },
+      { "q": "Which is the best reason to give for your call?", "options": ["\"We are the number one company.\"", "\"Your website is bad.\" (you have not looked)", "\"I looked for your shop online and could not find a website.\" (you checked)", "\"I have a target to finish today.\""], "answer": 2, "why": "One true reason about their business, which you checked yourself." },
+      { "q": "The owner says, \"I'm busy.\" What do you do?", "options": ["Talk faster", "Ask when to call back, then log \"Busy - call back\"", "Hang up without a word", "Call again after five minutes"], "answer": 1, "why": "Respect their time, log it, and keep your promise." },
+      { "q": "The owner says, \"Please don't call me again.\" What do you log?", "options": ["No answer", "Busy - call back", "Spoke - not interested", "Asked not to contact"], "answer": 3, "why": "This moves them to Do Not Contact, so nobody calls them again." }
+    ]
+  },
+  "task": "Write your own opening for a real type of business, such as a clinic, a sweet shop or a school. Use the four steps. Read it aloud with a timer. It must take 20 seconds or less. Submit the text and your time. Do not include a real person's name or phone number."
+}
