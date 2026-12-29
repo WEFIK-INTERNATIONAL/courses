@@ -52,8 +52,22 @@ for i, part in enumerate(parts):
         part.location = home + offset
         part.keyframe_insert("location", frame=frame)
 
-bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, -1.25))
-bpy.context.object.data.materials.append(material("floor", "#151413", rough=0.22))
+bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, -1.35))
+floor = material("floor", "#151413", rough=0.42)
+floor.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.35
+bpy.context.object.data.materials.append(floor)
+# Fade the floor into the background with distance, so there is no horizon line.
+nodes, links = floor.node_tree.nodes, floor.node_tree.links
+where, axes = nodes.new("ShaderNodeNewGeometry"), nodes.new("ShaderNodeSeparateXYZ")
+fade, mix, haze = nodes.new("ShaderNodeMapRange"), nodes.new("ShaderNodeMixShader"), nodes.new("ShaderNodeEmission")
+fade.inputs["From Min"].default_value, fade.inputs["From Max"].default_value = -4, 4
+haze.inputs["Color"].default_value = linear("#151413")
+links.new(where.outputs["Position"], axes.inputs[0])
+links.new(axes.outputs["Y"], fade.inputs["Value"])
+links.new(fade.outputs["Result"], mix.inputs[0])
+links.new(nodes["Principled BSDF"].outputs[0], mix.inputs[1])
+links.new(haze.outputs[0], mix.inputs[2])
+links.new(mix.outputs[0], nodes["Material Output"].inputs["Surface"])
 
 world = bpy.data.worlds.new("w")
 scene.world = world
@@ -62,7 +76,7 @@ world.node_tree.nodes["Background"].inputs[0].default_value = linear("#151413")
 
 for name, place, power, size, colour in (
     ("key", (-4, -5, 6), 700, 4, (1, 0.97, 0.9)),
-    ("rim", (4, 4, 4), 900, 3, linear("#A3E635")[:3]),
+    ("rim", (4, 4, 4), 450, 3, linear("#A3E635")[:3]),
     ("fill", (5, -6, 2), 200, 5, (1, 1, 1)),
 ):
     data = bpy.data.lights.new(name, "AREA")
@@ -73,7 +87,7 @@ for name, place, power, size, colour in (
     scene.collection.objects.link(light)
 
 camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
-camera.data.lens = 50
+camera.data.lens = 42
 scene.collection.objects.link(camera)
 scene.camera = camera
 for frame, place in ((1, (-2.4, -11, 1.8)), (90, (0.5, -9.2, 0.7))):

@@ -55,9 +55,9 @@
     "passPercent": 80,
     "questions": [
       { "q": "What is the one job of your opening?", "options": ["To explain every service", "To earn the next minute", "To agree a price", "To close the sale"], "answer": 1, "why": "You are not selling yet. You only want permission to continue." },
-      { "q": "Which three things does the person want to know first?", "options": ["Price, offer and discount", "Who you are, why you are calling and how long it takes", "Your company's history, team and awards", "Your number, email and address"], "answer": 1, "why": "Answer these three quickly and politely." },
+      { "q": "Which three things does the person want to know first?", "options": ["Price, offer and discount", "Your company's history, team and awards", "Your number, email and address", "Who you are, why you are calling and how long it takes"], "answer": 3, "why": "Answer these three quickly and politely." },
       { "q": "Which is the best reason to give for your call?", "options": ["\"We are the number one company.\"", "\"Your website is bad.\" (you have not looked)", "\"I looked for your shop online and could not find a website.\" (you checked)", "\"I have a target to finish today.\""], "answer": 2, "why": "One true reason about their business, which you checked yourself." },
-      { "q": "The owner says, \"I'm busy.\" What do you do?", "options": ["Talk faster", "Ask when to call back, then log \"Busy - call back\"", "Hang up without a word", "Call again after five minutes"], "answer": 1, "why": "Respect their time, log it, and keep your promise." },
+      { "q": "The owner says, \"I'm busy.\" What do you do?", "options": ["Ask when to call back, then log \"Busy - call back\"", "Talk faster", "Hang up without a word", "Call again after five minutes"], "answer": 0, "why": "Respect their time, log it, and keep your promise." },
       { "q": "The owner says, \"Please don't call me again.\" What do you log?", "options": ["No answer", "Busy - call back", "Spoke - not interested", "Asked not to contact"], "answer": 3, "why": "This moves them to Do Not Contact, so nobody calls them again." }
     ]
   },

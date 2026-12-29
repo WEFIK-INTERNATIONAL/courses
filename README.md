@@ -1,1 +1,46 @@
-# courses
+# WEFIK courses
+
+Animated training lessons for WEFIK's LMS. The design is in
+[docs/superpowers/specs](docs/superpowers/specs/2026-12-29-telecaller-course-design.md).
+
+This repository is public today. Do not add client data, prices, passwords or internal links.
+
+## Make a lesson
+
+You need Node 22, FFmpeg, espeak-ng (drafts only) and Playwright with Chromium.
+
+```bash
+npm install
+```
+
+```bash
+npm test
+```
+
+Build the sound and timing. `--draft` fills missing lines with a computer voice; leave it out for the final version, so
+a missing line stops the build.
+
+```bash
+node engine/audio.mjs lessons/5.2-first-20-seconds --draft
+```
+
+Check that no text is cut off or overlapping:
+
+```bash
+node engine/check-layout.mjs lessons/5.2-first-20-seconds
+```
+
+Make the video. It is saved in the lesson's `build/` folder, which is not stored in git.
+
+```bash
+node engine/render.mjs lessons/5.2-first-20-seconds
+```
+
+## Where things are
+
+- `lessons/<id>/lesson.json`: every spoken word, the quiz and the task. Change words here.
+- `lessons/<id>/scenes.mjs`: what is on screen.
+- `lessons/<id>/audio/`: one real voice clip per line (`n1.mp3`), with word times (`n1.json`).
+- `lessons/<id>/lms.md`: text to paste into YouTube and the LMS.
+- `engine/`: shared timing, captions, sound, characters and rendering.
+- `blender/intro.py`: makes the logo intro in `assets/intro/`. Needs the `bpy` Python package.
