@@ -19,7 +19,7 @@ async function renderPart(part) {
   const file = join(build, `part${part}.mp4`);
   const ffmpeg = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-threads', '1', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-    '-vf', 'scale=out_color_matrix=bt709:out_range=tv', file], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-vf', 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p', file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const finished = new Promise((ok, fail) => ffmpeg.on('close', (code) => (code ? fail(new Error(`FFmpeg stopped with ${code}`)) : ok())));
   const { page, close } = await openLesson(dir);
   for (let frame = from; frame < to; frame++) {
