@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateLesson, buildTiming } from '../engine/lesson.mjs';
+import { notReady } from '../youtube/youtube.mjs';
 import { buildCues, toVtt } from '../engine/captions.mjs';
 
 const lesson = JSON.parse(readFileSync(new URL('../lessons/5.2-first-20-seconds/lesson.json', import.meta.url)));
@@ -40,4 +41,9 @@ test('captions are short, in order and keep every word', () => {
   }
   assert.equal(cues.map((c) => c.text).join(' '), lesson.scenes.flatMap((s) => s.lines.map((l) => l.text)).join(' '));
   assert.match(toVtt(cues), /^WEBVTT\n\n00:00:02\.000 --> /);
+});
+
+test('a lesson with a temporary voice cannot be uploaded', () => {
+  assert.deepEqual(notReady({ timing: { temporary: ['b1'] }, hasVideo: true, hasCaptions: true }), ['Lines with a temporary voice: b1']);
+  assert.deepEqual(notReady({ timing: { temporary: [] }, hasVideo: true, hasCaptions: true }), []);
 });

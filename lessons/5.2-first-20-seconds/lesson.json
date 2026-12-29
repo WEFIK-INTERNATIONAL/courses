@@ -4,9 +4,9 @@
   "module": "The call",
   "description": "How to open a call so a busy business owner gives you one more minute: who you are, why you are calling, and how long it will take.",
   "voices": {
-    "narrator": { "name": "Nora", "voiceId": "gCBaZXJaxc0tCLNPwIUQ", "model": "eleven_multilingual_v2" },
-    "caller": { "name": "Nora", "voiceId": "gCBaZXJaxc0tCLNPwIUQ", "model": "eleven_multilingual_v2" },
-    "owner": { "name": "Rahul", "voiceId": "ztqec8EkKigDU4ai0DaX", "model": "eleven_multilingual_v2" }
+    "narrator": { "name": "Nora", "voiceId": "gCBaZXJaxc0tCLNPwIUQ", "model": "eleven_v4" },
+    "caller": { "name": "Nora", "voiceId": "gCBaZXJaxc0tCLNPwIUQ", "model": "eleven_v4" },
+    "owner": { "name": "Rahul", "voiceId": "ztqec8EkKigDU4ai0DaX", "model": "eleven_v4" }
   },
   "scenes": [
     { "id": "hook", "lead": 2.0, "tail": 0.6, "lines": [

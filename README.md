@@ -51,3 +51,21 @@ node engine/render.mjs lessons/5.2-first-20-seconds
 - `lessons/<id>/lms.md`: text to paste into YouTube and the LMS.
 - `engine/`: shared timing, captions, sound, characters and rendering.
 - `blender/intro.py`: makes the logo intro in `assets/intro/`. Needs the `bpy` Python package.
+
+## Upload to YouTube
+
+`youtube/youtube.mjs` uploads a finished lesson as Unlisted, adds its captions, then checks that YouTube really kept it
+Unlisted. It refuses lessons that still have a temporary voice. Keys are read from `~/.config/wefik/youtube.json`
+(`clientId`, `clientSecret`). Never put them in this repository.
+
+```bash
+node youtube/youtube.mjs link
+```
+
+```bash
+node youtube/youtube.mjs finish "<the address the browser ends on>"
+```
+
+```bash
+node youtube/youtube.mjs upload lessons/5.2-first-20-seconds
+```

@@ -1,5 +1,5 @@
 // Usage: node engine/audio.mjs <lessonDir> [--draft]
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { buildTiming, validateLesson } from './lesson.mjs';
@@ -33,13 +33,22 @@ if (lines.b1) sounds.push(ring(lines.b1.start - 1.5, 1.2), beep(lines.b2.end + 0
 if (lines.b3) sounds.push(ring(lines.b3.start - 1.5, 1.2));
 for (const id of ['n10', 'n11', 'n12', 'n13']) if (lines[id]) sounds.push(tick(lines[id].start - 0.15));
 
+// One volume per person, so the natural louds and softs between their lines are kept.
+const LOUDNESS = -17;
+const gains = {};
+for (const speaker of new Set(Object.values(lines).map((l) => l.speaker))) {
+  const own = Object.keys(clips).filter((id) => lines[id].speaker === speaker).flatMap((id) => ['-i', clips[id].file]);
+  const { stderr } = spawnSync('ffmpeg', [...own, '-filter_complex', `concat=n=${own.length / 2}:v=0:a=1,ebur128`, '-f', 'null', '-'], { encoding: 'utf8' });
+  gains[speaker] = LOUDNESS - Number(stderr.match(/Integrated loudness:\s+I:\s+(\S+) LUFS/)[1]);
+}
+
 const inputs = [];
 const filters = [];
 const labels = [];
 const place = (at) => `adelay=${Math.round(at * 1000)}:all=1`;
 Object.entries(clips).forEach(([id, clip], i) => {
   inputs.push('-i', clip.file);
-  filters.push(`[${i}:a]aresample=48000,aformat=channel_layouts=mono,loudnorm=I=-17:TP=-2:LRA=7,aresample=48000,atrim=0:${clip.duration},${place(lines[id].start)}[v${i}]`);
+  filters.push(`[${i}:a]aresample=48000,aformat=channel_layouts=mono,highpass=f=70,volume=${gains[lines[id].speaker]}dB,alimiter=limit=0.85:level=0,atrim=0:${clip.duration},${place(lines[id].start)}[v${i}]`);
   labels.push(`[v${i}]`);
 });
 sounds.forEach((s, i) => {
