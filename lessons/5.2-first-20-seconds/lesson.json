@@ -8,6 +8,7 @@
     "caller": { "name": "Nora", "voiceId": "gCBaZXJaxc0tCLNPwIUQ", "model": "eleven_v4" },
     "owner": { "name": "Rahul", "voiceId": "ztqec8EkKigDU4ai0DaX", "model": "eleven_v4" }
   },
+  "music": { "silent": [["b1", "b2"], ["b3", "b5"]] },
   "scenes": [
     { "id": "hook", "lead": 2.0, "tail": 0.6, "lines": [
       { "id": "n1", "speaker": "narrator", "text": "The phone is ringing. In a few seconds, a busy shop owner will pick up. What you say next decides whether they listen, or hang up." }

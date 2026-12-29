@@ -22,7 +22,7 @@ for (const [id, { end }] of Object.entries(lines)) {
     const walk = document.createTreeWalker(document.querySelector('#stage'), NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
       const node = walk.currentNode;
-      if (!node.textContent.trim() || !visible(node.parentElement)) continue;
+      if (!node.textContent.trim() || node.parentElement.closest('[data-decor]') || !visible(node.parentElement)) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       const r = range.getBoundingClientRect();

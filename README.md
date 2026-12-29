@@ -43,13 +43,20 @@ Make the video. It is saved in the lesson's `build/` folder, which is not stored
 node engine/render.mjs lessons/5.2-first-20-seconds
 ```
 
+Make the YouTube thumbnail:
+
+```bash
+node engine/thumbnail.mjs lessons/5.2-first-20-seconds
+```
+
 ## Where things are
 
 - `lessons/<id>/lesson.json`: every spoken word, the quiz and the task. Change words here.
 - `lessons/<id>/scenes.mjs`: what is on screen.
 - `lessons/<id>/audio/`: one real voice clip per line (`n1.mp3`), with word times (`n1.json`).
 - `lessons/<id>/lms.md`: text to paste into YouTube and the LMS.
-- `engine/`: shared timing, captions, sound, characters and rendering.
+- `engine/`: shared timing, captions, sound, characters (`characters.mjs`), places (`sets.mjs`) and rendering.
+- `assets/music.flac`: original background music, made by `engine/music.py`. No licence is needed.
 - `blender/intro.py`: makes the logo intro in `assets/intro/`. Needs the `bpy` Python package.
 
 ## Upload to YouTube

@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { wipedScenes } from './wipes.mjs';
 
 const root = document.querySelector('#stage');
 const dir = new URLSearchParams(location.search).get('lesson');
@@ -42,24 +43,51 @@ function makeKit(lesson, timing) {
     [...el.children].forEach((w, i) => tl.to(w, { opacity: 1, duration: 0.12, ease: 'none' }, l.start + l.words[i].start));
   };
 
-  /** Moves mouths and blinks. `lineIds` are the lines this person says. */
+  /** Brings a person to life: mouth, blinking, head and hand. `lineIds` are the lines this person says. */
   const person = (el, lineIds) => {
-    const mouth = el.querySelector('.mouth');
-    const smile = el.querySelector('.smile');
+    const part = (name) => el.querySelector(`.${name}`);
+    const [mouth, smile, lids, head, hand] = ['mouth', 'smile', 'lids', 'head', 'hand'].map(part);
     const offset = lineIds[0].charCodeAt(0);
     everyFrame.push((t) => {
       const said = lineIds.map(line).find((l) => t >= l.start && t < l.end);
       const inWord = said?.words.some((w) => t - said.start >= w.start && t - said.start < w.end - 0.03);
       const open = inWord ? 0.35 + 0.65 * Math.abs(Math.sin(t * 17 + Math.sin(t * 7))) : 0;
-      mouth.setAttribute('ry', 13 * open);
+      mouth.setAttribute('transform', `translate(200 256) scale(${0.8 + open * 0.25} ${Math.max(open, 0.01)}) translate(-200 -256)`);
+      mouth.style.opacity = open ? 1 : 0;
       smile.style.opacity = open ? 0 : 1;
-      const blink = (t + offset) % 3.7 < 0.13 ? 0.1 : 1;
-      el.querySelectorAll('.eye').forEach((e) => e.setAttribute('ry', 10 * blink));
-      el.style.transform = `translateY(${Math.sin(t * 1.6 + offset) * 4}px)`;
+      lids.style.opacity = (t + offset) % 3.7 < 0.13 ? 1 : 0;
+      const energy = lineIds.reduce((most, id) => Math.max(most, Math.min(1, Math.max(0, (t - line(id).start + 0.2) / 0.4), Math.max(0, (line(id).end - t + 0.3) / 0.4))), 0);
+      head.setAttribute('transform', `rotate(${Math.sin(t * 1.1 + offset) * 1.4 + Math.sin(t * 2.9) * 1.8 * energy} 200 330) translate(0 ${Math.sin(t * 1.6 + offset) * 2.5})`);
+      hand?.setAttribute('transform', `translate(${20 - 34 * energy} ${190 - 190 * energy}) rotate(${Math.sin(t * 3.1) * 8 * energy} 356 520)`);
     });
   };
 
   return { gsap, tl, timing, line, scene, word, show, hide, bubble, person, everyFrame, lesson };
+}
+
+/** Slow-moving light behind every plain scene, and the logo-shaped wipe between scenes. */
+function dress(kit) {
+  const light = document.createElement('div');
+  light.className = 'light';
+  root.prepend(light);
+  kit.everyFrame.push((t) => {
+    light.style.transform = `translate(${Math.sin(t * 0.21) * 190}px, ${Math.cos(t * 0.17) * 110}px) rotate(${t * 2.5}deg)`;
+  });
+  const wipe = document.createElement('div');
+  wipe.className = 'wipe';
+  wipe.innerHTML = '<b></b><i></i>';
+  root.append(wipe);
+  const cuts = wipedScenes(kit.lesson).map((id) => kit.timing.scenes[id].start);
+  kit.everyFrame.push((t) => {
+    const cut = cuts.find((c) => Math.abs(t - c) < 0.62);
+    wipe.style.visibility = cut === undefined ? 'hidden' : 'visible';
+    if (cut === undefined) return;
+    [...wipe.children].forEach((el, i) => {
+      const p = Math.min(1, Math.max(0, (t - cut + 0.52 - i * 0.07) / 0.97));
+      const eased = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+      el.style.transform = `translateX(${-3000 + eased * 6000}px)`;
+    });
+  });
 }
 
 window.ready = (async () => {
@@ -68,6 +96,7 @@ window.ready = (async () => {
   ]);
   const kit = makeKit(lesson, timing);
   await scenes(kit);
+  dress(kit);
   await Promise.all(['550 40px "Geist Variable"', '500 40px "JetBrains Mono"'].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   window.timing = timing;

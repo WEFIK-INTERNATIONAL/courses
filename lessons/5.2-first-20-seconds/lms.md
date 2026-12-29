@@ -7,7 +7,7 @@ Ready to paste into YouTube and the LMS. The source is `lesson.json`; change tha
 - **Title:** WEFIK 5.2 Your first 20 seconds
 - **Description:** How to open a call so a busy business owner gives you one more minute: who you are, why you are calling, and how long it will take.
 - **Visibility:** Unlisted. Private videos do not play for learners in the LMS.
-- **Files:** `wefik-lesson-5.2.mp4` and captions `wefik-lesson-5.2.vtt` (English)
+- **Files:** `wefik-lesson-5.2.mp4` captions `wefik-lesson-5.2.vtt` (English) and thumbnail `wefik-lesson-5.2.jpg`
 
 ## LMS lesson
 

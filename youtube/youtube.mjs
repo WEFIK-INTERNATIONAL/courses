@@ -92,6 +92,11 @@ async function upload(folder) {
   await call(`${API}/upload/youtube/v3/captions?uploadType=multipart&part=snippet`, { method: 'POST', headers: { ...auth, 'content-type': `multipart/related; boundary=${edge}` }, body: captions });
   console.log('Captions added.');
 
+  if (existsSync(`${base}.jpg`)) {
+    await call(`${API}/upload/youtube/v3/thumbnails/set?videoId=${made.id}&uploadType=media`, { method: 'POST', headers: { ...auth, 'content-type': 'image/jpeg' }, body: readFileSync(`${base}.jpg`) })
+      .then(() => console.log('Thumbnail added.'), (e) => console.log(`Thumbnail not added (YouTube needs a phone-verified channel for this). ${e.message}`));
+  }
+
   const { data: check } = await call(`${API}/youtube/v3/videos?part=status&id=${made.id}`, { headers: auth });
   const { privacyStatus, embeddable } = check.items[0].status;
   if (privacyStatus !== 'unlisted' || !embeddable)
