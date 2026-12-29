@@ -2,3 +2,4 @@ node_modules/
 build/
 **/audio/temp/
 *.mp4
+__pycache__/

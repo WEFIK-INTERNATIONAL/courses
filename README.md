@@ -17,6 +17,13 @@ npm install
 npm test
 ```
 
+Record several lines in one go with the voice service, then cut the recording into one clip per line. This needs Python
+with `numpy` and `pocketsphinx`.
+
+```bash
+python engine/split.py lessons/5.2-first-20-seconds recording.mp3 n2,n3,n4
+```
+
 Build the sound and timing. `--draft` fills missing lines with a computer voice; leave it out for the final version, so
 a missing line stops the build.
 
