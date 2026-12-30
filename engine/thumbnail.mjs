@@ -1,4 +1,4 @@
-// Usage: node engine/thumbnail.mjs <lessonDir>   writes build/wefik-lesson-<id>.jpg (1280x720)
+// Usage: node engine/thumbnail.mjs <lessonDir>   writes build/wefik-lesson-<id>.jpg for YouTube and build/poster.jpg for the player
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -7,6 +7,11 @@ import { openLesson } from './browser.mjs';
 const dir = resolve(process.argv[2]);
 const lesson = JSON.parse(readFileSync(join(dir, 'lesson.json'), 'utf8'));
 const { page, close } = await openLesson(dir);
+const moment = lesson.posterLine && (await page.evaluate((line) => window.timing.lines[line]?.start, lesson.posterLine));
+if (moment) {
+  await page.evaluate((t) => window.seek(t), moment - 0.5);
+  await page.screenshot({ path: join(dir, 'build/poster.jpg'), type: 'jpeg', quality: 88 });
+}
 await page.evaluate(async ({ id, title, module }) => {
   const [{ caller }, { shop }] = await Promise.all([import('/engine/characters.mjs'), import('/engine/sets.mjs')]);
   document.querySelector('#stage').innerHTML = `<div style="position:absolute;inset:0">${shop()}</div>

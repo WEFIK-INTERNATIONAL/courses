@@ -51,6 +51,11 @@ node engine/thumbnail.mjs lessons/5.2-first-20-seconds
 
 ## Where things are
 
+- `catalog/`: every course, module and lesson. Edit `build.mjs`, then run `npm run catalog`. A lesson turns "ready" when
+  its folder exists in `lessons/`.
+- `player/`: the no-skip player with questions, the course pages, and how to add it to the LMS.
+- `certificates/`: one certificate per course. See below.
+
 - `lessons/<id>/lesson.json`: every spoken word, the quiz and the task. Change words here.
 - `lessons/<id>/scenes.mjs`: what is on screen.
 - `lessons/<id>/audio/`: one real voice clip per line (`n1.mp3`), with word times (`n1.json`).
@@ -75,4 +80,18 @@ node youtube/youtube.mjs finish "<the address the browser ends on>"
 
 ```bash
 node youtube/youtube.mjs upload lessons/5.2-first-20-seconds
+```
+
+## Certificates
+
+Print a sample for every course into `certificates/samples/`:
+
+```bash
+node certificates/certificate.mjs samples
+```
+
+Make one for a learner. The LMS server can do the same by importing `certificateHtml` or `printCertificates`.
+
+```bash
+node certificates/certificate.mjs make TC "Learner Name" 2026-12-30 WFK-TC-2026-000001 https://lms.wefik.in/verify/WFK-TC-2026-000001 out.pdf
 ```

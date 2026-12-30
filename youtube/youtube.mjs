@@ -101,7 +101,11 @@ async function upload(folder) {
   const { privacyStatus, embeddable } = check.items[0].status;
   if (privacyStatus !== 'unlisted' || !embeddable)
     throw new Error(`YouTube set this video to "${privacyStatus}" (embedding ${embeddable ? 'on' : 'off'}), so it will not play in the LMS. Change it in YouTube Studio, or upload it there by hand.`);
-  console.log('Checked: Unlisted, and allowed to play in the LMS.');
+  const file = join(dir, 'lesson.json');
+  const text = readFileSync(file, 'utf8').replace(/\n  "youtubeId": "[^"]*",/, '').replace(/^\{/, `{\n  "youtubeId": "${made.id}",`);
+  JSON.parse(text);
+  writeFileSync(file, text);
+  console.log('Checked: Unlisted, and allowed to play in the LMS. The player now uses the YouTube video.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

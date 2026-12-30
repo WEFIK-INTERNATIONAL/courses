@@ -1,0 +1,693 @@
+[
+  {
+    "code": "TC",
+    "slug": "telecaller",
+    "title": "Telecaller & Pre-Sales",
+    "certificate": "Certified Pre-Sales Telecaller",
+    "accent": "#51731A",
+    "emblem": "phone",
+    "audience": "New telecallers and pre-sales callers",
+    "summary": "From the first day to booking meetings with confidence.",
+    "final": "A recorded mock call and a handover note, reviewed by a trainer",
+    "modules": [
+      {
+        "title": "Welcome to WEFIK",
+        "lessons": [
+          {
+            "id": "1.1",
+            "title": "Who we are and who we help",
+            "goal": "Explain WEFIK in two sentences",
+            "status": "planned"
+          },
+          {
+            "id": "1.2",
+            "title": "Our services in plain words",
+            "goal": "Match a business problem to a service",
+            "status": "planned"
+          },
+          {
+            "id": "1.3",
+            "title": "Your role, and where it ends",
+            "goal": "Know when to hand over",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Your tools and your day",
+        "lessons": [
+          {
+            "id": "2.1",
+            "title": "Tour of the leads sheet",
+            "goal": "Find any lead and read its status",
+            "status": "planned"
+          },
+          {
+            "id": "2.2",
+            "title": "Follow-ups Due comes first",
+            "goal": "Call back everyone you promised",
+            "status": "planned"
+          },
+          {
+            "id": "2.3",
+            "title": "Reviewing a lead",
+            "goal": "Approve only what you could confirm",
+            "status": "planned"
+          },
+          {
+            "id": "2.4",
+            "title": "Logging every call",
+            "goal": "Choose the right outcome every time",
+            "status": "planned"
+          },
+          {
+            "id": "2.5",
+            "title": "A full day from start to finish",
+            "goal": "Plan a working day",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Staying safe",
+        "lessons": [
+          {
+            "id": "3.1",
+            "title": "Passwords and two-step login",
+            "goal": "Protect your work accounts",
+            "status": "planned"
+          },
+          {
+            "id": "3.2",
+            "title": "Spotting scams and fake messages",
+            "goal": "Stop and report a suspicious message",
+            "status": "planned"
+          },
+          {
+            "id": "3.3",
+            "title": "Protecting client data",
+            "goal": "Share information only the approved way",
+            "status": "planned"
+          },
+          {
+            "id": "3.4",
+            "title": "Do Not Disturb and Do Not Contact",
+            "goal": "Check a number before calling it",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Finding clients",
+        "lessons": [
+          {
+            "id": "4.1",
+            "title": "What a good lead looks like",
+            "goal": "Pick the leads worth calling first",
+            "status": "planned"
+          },
+          {
+            "id": "4.2",
+            "title": "No website and weak website",
+            "goal": "Describe the opportunity truthfully",
+            "status": "planned"
+          },
+          {
+            "id": "4.3",
+            "title": "Two-minute research before a call",
+            "goal": "Find one true reason to call",
+            "status": "planned"
+          },
+          {
+            "id": "4.4",
+            "title": "Finding more leads the right way",
+            "goal": "Add leads without guessing",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "The call",
+        "lessons": [
+          {
+            "id": "5.1",
+            "title": "Voice, pace and confidence",
+            "goal": "Sound clear and calm",
+            "status": "planned"
+          },
+          {
+            "id": "5.2",
+            "title": "Your first 20 seconds",
+            "goal": "Earn the next minute",
+            "status": "ready",
+            "folder": "5.2-first-20-seconds"
+          },
+          {
+            "id": "5.3",
+            "title": "Questions that open people up",
+            "goal": "Learn what the business needs",
+            "status": "planned"
+          },
+          {
+            "id": "5.4",
+            "title": "Listening and taking notes",
+            "goal": "Write notes a colleague can use",
+            "status": "planned"
+          },
+          {
+            "id": "5.5",
+            "title": "Explaining value without jargon",
+            "goal": "Explain a service in one simple sentence",
+            "status": "planned"
+          },
+          {
+            "id": "5.6",
+            "title": "What never to promise",
+            "goal": "Stay honest about price, time and results",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Objections and follow-up",
+        "lessons": [
+          {
+            "id": "6.1",
+            "title": "“Not interested”",
+            "goal": "Reply politely and know when to stop",
+            "status": "planned"
+          },
+          {
+            "id": "6.2",
+            "title": "“Send me details”",
+            "goal": "Turn a brush-off into a next step",
+            "status": "planned"
+          },
+          {
+            "id": "6.3",
+            "title": "“Too costly” and “we already have someone”",
+            "goal": "Respond without arguing",
+            "status": "planned"
+          },
+          {
+            "id": "6.4",
+            "title": "Following up on WhatsApp and email",
+            "goal": "Write a short, useful follow-up",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Booking and handover",
+        "lessons": [
+          {
+            "id": "7.1",
+            "title": "Asking for the meeting",
+            "goal": "Offer two clear time slots",
+            "status": "planned"
+          },
+          {
+            "id": "7.2",
+            "title": "Confirming and preventing no-shows",
+            "goal": "Confirm a meeting properly",
+            "status": "planned"
+          },
+          {
+            "id": "7.3",
+            "title": "The handover note",
+            "goal": "Hand over everything the next person needs",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Final assessment",
+        "lessons": [
+          {
+            "id": "8.1",
+            "title": "A complete call from start to finish",
+            "goal": "Put every skill together",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "passPercent": 80,
+    "watch": "full",
+    "order": "in sequence",
+    "lessonCount": 30
+  },
+  {
+    "code": "SE",
+    "slug": "sales-executive",
+    "title": "Sales Executive",
+    "certificate": "Certified Sales Executive",
+    "accent": "#1F5C57",
+    "emblem": "handshake",
+    "audience": "Sales executives who take over after a meeting is booked",
+    "summary": "Run the meeting, write the proposal and close honestly.",
+    "final": "A recorded role-play meeting and a written proposal",
+    "needs": "Telecaller & Pre-Sales",
+    "modules": [
+      {
+        "title": "Before the meeting",
+        "lessons": [
+          {
+            "id": "1.1",
+            "title": "Reading a handover note",
+            "goal": "Prepare from a colleague’s notes",
+            "status": "planned"
+          },
+          {
+            "id": "1.2",
+            "title": "Researching the client",
+            "goal": "Arrive knowing their business",
+            "status": "planned"
+          },
+          {
+            "id": "1.3",
+            "title": "Planning the meeting",
+            "goal": "Set one goal for the meeting",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "The meeting",
+        "lessons": [
+          {
+            "id": "2.1",
+            "title": "Opening and agenda",
+            "goal": "Start on time and with purpose",
+            "status": "planned"
+          },
+          {
+            "id": "2.2",
+            "title": "Finding the real problem",
+            "goal": "Ask until the need is clear",
+            "status": "planned"
+          },
+          {
+            "id": "2.3",
+            "title": "Showing the right work",
+            "goal": "Choose examples that fit the client",
+            "status": "planned"
+          },
+          {
+            "id": "2.4",
+            "title": "Agreeing the next step",
+            "goal": "Never leave without one",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "The proposal",
+        "lessons": [
+          {
+            "id": "3.1",
+            "title": "From problem to scope",
+            "goal": "Write what is included and what is not",
+            "status": "planned"
+          },
+          {
+            "id": "3.2",
+            "title": "Presenting the price",
+            "goal": "State the price calmly",
+            "status": "planned"
+          },
+          {
+            "id": "3.3",
+            "title": "Timelines you can keep",
+            "goal": "Check with the team before promising",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Closing",
+        "lessons": [
+          {
+            "id": "4.1",
+            "title": "Answering final doubts",
+            "goal": "Handle price, trust and timing",
+            "status": "planned"
+          },
+          {
+            "id": "4.2",
+            "title": "Negotiating fairly",
+            "goal": "Trade, do not just discount",
+            "status": "planned"
+          },
+          {
+            "id": "4.3",
+            "title": "Agreement and advance",
+            "goal": "Start work the approved way",
+            "status": "planned"
+          },
+          {
+            "id": "4.4",
+            "title": "Handing over to delivery",
+            "goal": "Pass on every promise made",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Final assessment",
+        "lessons": [
+          {
+            "id": "5.1",
+            "title": "A deal from start to finish",
+            "goal": "Put every skill together",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "passPercent": 80,
+    "watch": "full",
+    "order": "in sequence",
+    "lessonCount": 15
+  },
+  {
+    "code": "MK",
+    "slug": "marketing-executive",
+    "title": "Marketing Executive",
+    "certificate": "Certified Marketing Executive",
+    "accent": "#A8501F",
+    "emblem": "megaphone",
+    "audience": "New marketing executives",
+    "summary": "Reach the right businesses and measure what works.",
+    "final": "A one-month campaign plan for an example business",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "1.1",
+            "title": "What marketing does at WEFIK",
+            "goal": "Connect marketing to sales",
+            "status": "planned"
+          },
+          {
+            "id": "1.2",
+            "title": "Knowing the audience",
+            "goal": "Describe one ideal client",
+            "status": "planned"
+          },
+          {
+            "id": "1.3",
+            "title": "The WEFIK brand",
+            "goal": "Use the logo, colours and tone correctly",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Content",
+        "lessons": [
+          {
+            "id": "2.1",
+            "title": "Ideas people care about",
+            "goal": "Plan a month of posts",
+            "status": "planned"
+          },
+          {
+            "id": "2.2",
+            "title": "Writing clear captions",
+            "goal": "Write for busy owners",
+            "status": "planned"
+          },
+          {
+            "id": "2.3",
+            "title": "Designing simple posts",
+            "goal": "Make a clean on-brand post",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Channels",
+        "lessons": [
+          {
+            "id": "3.1",
+            "title": "Social media basics",
+            "goal": "Post and reply professionally",
+            "status": "planned"
+          },
+          {
+            "id": "3.2",
+            "title": "Google Business Profile",
+            "goal": "Set up a complete profile",
+            "status": "planned"
+          },
+          {
+            "id": "3.3",
+            "title": "Search basics",
+            "goal": "Explain how people find a business",
+            "status": "planned"
+          },
+          {
+            "id": "3.4",
+            "title": "Email and WhatsApp with permission",
+            "goal": "Message people who agreed to it",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Results",
+        "lessons": [
+          {
+            "id": "4.1",
+            "title": "Numbers that matter",
+            "goal": "Read reach, enquiries and cost",
+            "status": "planned"
+          },
+          {
+            "id": "4.2",
+            "title": "Your weekly report",
+            "goal": "Report honestly in one page",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Final assessment",
+        "lessons": [
+          {
+            "id": "5.1",
+            "title": "Your first campaign",
+            "goal": "Plan, run and report",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "passPercent": 80,
+    "watch": "full",
+    "order": "in sequence",
+    "lessonCount": 13
+  },
+  {
+    "code": "CS",
+    "slug": "cyber-safety",
+    "title": "Cyber Safety for Everyone",
+    "certificate": "Certified in Workplace Cyber Safety",
+    "accent": "#2C4A7C",
+    "emblem": "shield",
+    "audience": "Every WEFIK team member",
+    "summary": "Protect our clients, our accounts and yourself.",
+    "final": "A practical test with ten realistic messages",
+    "modules": [
+      {
+        "title": "Your accounts",
+        "lessons": [
+          {
+            "id": "1.1",
+            "title": "Strong passwords and password managers",
+            "goal": "Stop reusing passwords",
+            "status": "planned"
+          },
+          {
+            "id": "1.2",
+            "title": "Two-step login",
+            "goal": "Turn it on everywhere",
+            "status": "planned"
+          },
+          {
+            "id": "1.3",
+            "title": "Sharing access safely",
+            "goal": "Give access without sending a password",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Spotting attacks",
+        "lessons": [
+          {
+            "id": "2.1",
+            "title": "Fake emails and links",
+            "goal": "Check before you click",
+            "status": "planned"
+          },
+          {
+            "id": "2.2",
+            "title": "Fake calls, OTP and payment scams",
+            "goal": "Never share a code",
+            "status": "planned"
+          },
+          {
+            "id": "2.3",
+            "title": "Fake clients and files",
+            "goal": "Open unknown files safely",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Everyday habits",
+        "lessons": [
+          {
+            "id": "3.1",
+            "title": "Your phone and laptop",
+            "goal": "Lock, update and back up",
+            "status": "planned"
+          },
+          {
+            "id": "3.2",
+            "title": "Client data",
+            "goal": "Keep, share and delete it properly",
+            "status": "planned"
+          },
+          {
+            "id": "3.3",
+            "title": "Using AI tools safely",
+            "goal": "Know what not to paste",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "When something goes wrong",
+        "lessons": [
+          {
+            "id": "4.1",
+            "title": "Report it fast",
+            "goal": "Know who to tell and what to say",
+            "status": "planned"
+          },
+          {
+            "id": "4.2",
+            "title": "Final test: spot the danger",
+            "goal": "Prove you can protect the team",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "passPercent": 80,
+    "watch": "full",
+    "order": "in sequence",
+    "lessonCount": 11
+  },
+  {
+    "code": "CC",
+    "slug": "client-communication",
+    "title": "Client Communication",
+    "certificate": "Certified in Client Communication",
+    "accent": "#6B2F52",
+    "emblem": "chat",
+    "audience": "Anyone who talks to clients",
+    "summary": "Clear, calm and professional in every message and call.",
+    "final": "Three written replies and one recorded call",
+    "modules": [
+      {
+        "title": "Writing",
+        "lessons": [
+          {
+            "id": "1.1",
+            "title": "Clear emails",
+            "goal": "Get one point across",
+            "status": "planned"
+          },
+          {
+            "id": "1.2",
+            "title": "Professional WhatsApp",
+            "goal": "Be quick without being careless",
+            "status": "planned"
+          },
+          {
+            "id": "1.3",
+            "title": "Giving updates",
+            "goal": "Tell clients before they ask",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Speaking",
+        "lessons": [
+          {
+            "id": "2.1",
+            "title": "Running a client call",
+            "goal": "Keep a call short and useful",
+            "status": "planned"
+          },
+          {
+            "id": "2.2",
+            "title": "Listening for the real request",
+            "goal": "Confirm what they mean",
+            "status": "planned"
+          },
+          {
+            "id": "2.3",
+            "title": "Saying no politely",
+            "goal": "Protect the project and the relationship",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Difficult moments",
+        "lessons": [
+          {
+            "id": "3.1",
+            "title": "Late work",
+            "goal": "Own it and give a new date",
+            "status": "planned"
+          },
+          {
+            "id": "3.2",
+            "title": "An unhappy client",
+            "goal": "Calm the situation and fix it",
+            "status": "planned"
+          },
+          {
+            "id": "3.3",
+            "title": "Asking for payment",
+            "goal": "Remind firmly and kindly",
+            "status": "planned"
+          }
+        ]
+      },
+      {
+        "title": "Final assessment",
+        "lessons": [
+          {
+            "id": "4.1",
+            "title": "One week with a client",
+            "goal": "Put every skill together",
+            "status": "planned"
+          }
+        ]
+      }
+    ],
+    "passPercent": 80,
+    "watch": "full",
+    "order": "in sequence",
+    "lessonCount": 10
+  }
+]

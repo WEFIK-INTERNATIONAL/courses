@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson | WEFIK Learning</title><link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/node_modules/@fontsource-variable/geist/index.css"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><a href="index.html"><img src="/assets/logo.svg" alt="">WEFIK Learning</a></header>
+<main class="play"><p class="lead"></p><h1></h1><wefik-player></wefik-player></main>
+<script type="module">
+import './wefik-player.js';
+const query = new URLSearchParams(location.search);
+const courses = await (await fetch('/catalog/courses.json')).json();
+const course = courses.find((c) => c.code === query.get('course'));
+const entry = course?.modules.flatMap((m) => m.lessons).find((l) => l.id === query.get('lesson') && l.status === 'ready');
+const [lead, title, player] = ['.lead', 'h1', 'wefik-player'].map((s) => document.querySelector(s));
+if (!entry) {
+  title.textContent = 'This lesson is not ready yet';
+  player.remove();
+  lead.innerHTML = '<a href="index.html">See all courses</a>';
+} else {
+  const base = `/lessons/${entry.folder}`;
+  const lesson = await (await fetch(`${base}/lesson.json`)).json();
+  const key = `${course.code}-${entry.id}`;
+  const saved = JSON.parse(localStorage.getItem(`wefik-${key}`) ?? '{}');
+  const save = (more) => localStorage.setItem(`wefik-${key}`, JSON.stringify(Object.assign(saved, more)));
+  document.title = `${lesson.title} | WEFIK Learning`;
+  title.textContent = lesson.title;
+  lead.innerHTML = `<a href="index.html?course=${course.code}">${course.title}</a>, lesson ${entry.id}`;
+  const file = `${base}/build/wefik-lesson-${lesson.id}`;
+  player.lesson = { title: lesson.title, quiz: lesson.quiz, task: lesson.task, youtubeId: lesson.youtubeId, src: `${file}.mp4`, poster: `${base}/build/poster.jpg`, captions: `${file}.vtt`, furthest: saved.furthest, watched: saved.watched };
+  player.addEventListener('wefik:progress', (e) => save({ furthest: e.detail.furthestSec }));
+  player.addEventListener('wefik:watched', () => save({ watched: true }));
+  player.addEventListener('wefik:quiz', (e) => {
+    if (e.detail.passed) localStorage.setItem('wefik-passed', JSON.stringify({ ...JSON.parse(localStorage.getItem('wefik-passed') ?? '{}'), [key]: e.detail.score }));
+  });
+}
+</script>
+</body>
+</html>
