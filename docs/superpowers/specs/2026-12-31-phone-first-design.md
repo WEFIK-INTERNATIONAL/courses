@@ -1,6 +1,6 @@
 # WEFIK HR and Learning, phone first
 
-Status: approved by the owner ("Approve and build").
+Status: approved by the owner ("Approve and build"), built and live.
 
 **Why.** Telecallers, interns and contract staff work remotely and own only a phone. HR must know they are really working before paid hours start.
 
