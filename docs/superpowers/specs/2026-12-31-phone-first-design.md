@@ -22,7 +22,7 @@ Status: approved by the owner ("Approve and build"), built and live.
 - A reminder goes out 30 minutes after the shift's end.
 
 ## Photos
-- Front camera, live only, reduced on the phone. JPEG/WebP/PNG up to 3 MB. Seen by HR, admin, the person's manager and the person. Deleted after 60 days.
+- Front camera, live only, reduced on the phone. JPEG/WebP/PNG up to 3 MB. Seen by HR, admin, the person's manager and the person. Kept as private pictures in Cloudinary only, for the day itself and three more days.
 
 ## Also
 Live board for HR; "Fix my time" (also for a day without a record); installable app with alerts (iPhone: after adding to the home screen); all HR and Learning pages comfortable at 360 to 430 px: 44 px targets, lists instead of wide tables, dialogs from the bottom.
