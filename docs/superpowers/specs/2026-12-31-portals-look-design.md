@@ -1,6 +1,6 @@
 # A new look for WEFIK HR and WEFIK Learning
 
-Status: waiting for approval. Pictures: `2026-12-31-portals-look/`.
+Status: approved and live since 31 December 2026. Pictures: `2026-12-31-portals-look/`.
 
 ## Why
 
