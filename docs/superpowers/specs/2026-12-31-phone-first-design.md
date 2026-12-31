@@ -10,9 +10,10 @@ Status: approved by the owner ("Approve and build"), built and live.
 
 **Approaches.** (1) Improve the current sites and make them installable: chosen, one code base, no store accounts. (2) Android and iPhone apps: dearer to build and update, little extra. (3) A separate small clock-in site: quick, but a third place to sign in.
 
-## Rules (all off by default except pause)
+## Rules (photos at clock-in and clock-out and the pause button are on for everybody; the rest is off)
 - Fields: permission to start (none, daily code, HR approval), photo at clock-in, photo at clock-out, pause button, end-of-day note.
 - Set for everyone, an employment type, a department or one person. The most precise setting wins, field by field: person, department, type, everyone.
+- Photos can be paused for one person (today, 7 or 30 days, then they return) or stopped.
 - Only ORG_ADMIN and HR_MANAGER set rules, create codes and approve. Nobody but an ORG_ADMIN may do it for themselves.
 - Code: 6 digits, one person, 15 minutes, one use, five wrong tries end it, stored hashed. Approval: valid 60 minutes. One permission a day; a second clock-in the same day needs none.
 
